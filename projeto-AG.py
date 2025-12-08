@@ -6,7 +6,7 @@ X_MAX = 2
 
 NUM_BITS = 30
 SIZE_POP = 60
-MAX_ITERATIONS = 20
+MAX_ITERATIONS = 50
 
 TAXA_MUT = 0.1
 TAXA_CROSS = 0.8
@@ -88,6 +88,12 @@ def main():
     for ind in populacao:
         ind.avaliar()
 
+    '''
+    ----------------------------------------------------------------------------------------------------------------------------
+    ITERACOES
+    ----------------------------------------------------------------------------------------------------------------------------
+    '''
+
     # popula a nova geracao de cada iteracao
     for _ in range(MAX_ITERATIONS):
         melhor_ind = max(populacao, key=lambda i: i.fitness)    # individuo com melhor fitness da geracvao
@@ -143,6 +149,7 @@ def main():
 
         print(f"\nmedia fitness: {media_fitness}")
         print(f"media dos valores: {media_xreal}")
-        print(f"melhor individuo: {melhor_ind.fitness}\n")
+        print(f"melhor individuo (x): {melhor_ind.x}")
+        print(f"melhor individuo (y): {melhor_ind.fitness}\n")
 
 main()
